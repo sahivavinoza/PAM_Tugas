@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -21,7 +22,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun App() {
     MaterialTheme {
-        var layarAktif by remember { mutableStateOf("profil") }
+        var layarAktif by remember { mutableStateOf("laporan") }
 
         val contohLaporan = listOf(
             Laporan(1, "Proyektor mati", "GKU 1 R201", null, StatusLaporan.Baru),
@@ -30,7 +31,11 @@ fun App() {
             Laporan(4, "WiFi lambat", "Lab Komputer 2", null, StatusLaporan.Baru)
         )
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+        ) {
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -57,7 +62,16 @@ fun App() {
             if (layarAktif == "profil") {
                 MyProfileScreen()
             } else {
-                LayarUtama(contohLaporan)
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        DemoUrutanModifier()
+                        FotoLaporan(contohLaporan.first())
+                    }
+                    LayarUtama(contohLaporan)
+                }
             }
         }
     }

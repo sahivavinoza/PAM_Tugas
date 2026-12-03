@@ -42,8 +42,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// --- BAGIAN 2 & 3: KOMPONEN LAPORKAMPUS ---
+// =====================================================================
+// BAGIAN 2: ROW, BOX, DAN MODIFIER
+// =====================================================================
 
+// Bagian 2 No. 2: BarisLokasi dengan weight(2f) dan weight(1f)
 @Composable
 fun BarisLokasi(lokasi: String, waktu: String) {
     Row(
@@ -57,11 +60,12 @@ fun BarisLokasi(lokasi: String, waktu: String) {
                 .background(Color(0xFF2E7D32))
         )
         Spacer(modifier = Modifier.width(8.dp))
-        Text(lokasi, modifier = Modifier.weight(1f))
-        Text(waktu, color = Color.Gray)
+        Text(text = lokasi, modifier = Modifier.weight(2f))
+        Text(text = waktu, color = Color.Gray, modifier = Modifier.weight(1f))
     }
 }
 
+// Bagian 2 No. 3: LabelStatus dan FotoLaporan (Box bertumpuk)
 @Composable
 fun FotoAtauKosong(url: String?) {
     Box(
@@ -103,11 +107,35 @@ fun FotoLaporan(laporan: Laporan) {
             .height(160.dp),
         contentAlignment = Alignment.TopEnd
     ) {
+        // Urutan normal: Foto di belakang, LabelStatus menumpuk di atasnya
         FotoAtauKosong(laporan.fotoUrl)
         LabelStatus(laporan.status)
     }
 }
 
+// Bagian 2 No. 4: Pembuktian urutan padding(16.dp).background(...).padding(8.dp)
+@Composable
+fun DemoUrutanModifier() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFFE2E8F0)) // Bingkai luar agar jarak padding(16.dp) terlihat jelas
+    ) {
+        Text(
+            text = "padding(16.dp) -> background -> padding(8.dp)",
+            modifier = Modifier
+                .padding(16.dp)
+                .background(Color(0xFFDCEFD6), RoundedCornerShape(8.dp))
+                .padding(8.dp)
+        )
+    }
+}
+
+// =====================================================================
+// BAGIAN 3: KARTULAPORAN DAN LAZYCOLUMN
+// =====================================================================
+
+// Bagian 3 No. 1: KartuLaporan dengan parameter ringkas dan onKlik
 @Composable
 fun KartuLaporan(
     laporan: Laporan,
@@ -135,6 +163,24 @@ fun KartuLaporan(
     }
 }
 
+// Contoh pemakaian KartuLaporan dengan tiga cara
+@Composable
+fun DemoTigaCaraKartu(contoh: Laporan) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Cara 1: Tanpa argumen opsional (memakai default ringkas = false, onKlik kosong)
+        KartuLaporan(laporan = contoh)
+
+        // Cara 2: Named argument untuk mode ringkas
+        KartuLaporan(laporan = contoh, ringkas = true)
+
+        // Cara 3: Trailing lambda untuk aksi klik
+        KartuLaporan(laporan = contoh) {
+            println("Kartu diklik: ${contoh.judul}")
+        }
+    }
+}
+
+// Bagian 3 No. 2 & 3: DaftarLaporan (LazyColumn) dan LayarUtama (filter + sortedByDescending)
 @Composable
 fun DaftarLaporan(
     semua: List<Laporan>,
@@ -189,13 +235,30 @@ fun LayarUtama(semua: List<Laporan>) {
     }
 }
 
+// Bagian 3 No. 3: Generator 200 laporan untuk uji LazyColumn vs Column + forEach
+fun buat200Laporan(): List<Laporan> {
+    return List(200) { index ->
+        val id = index + 1
+        Laporan(
+            id = id,
+            judul = "Laporan Fasilitas #$id",
+            lokasi = "Gedung Kuliah ${(id % 5) + 1}",
+            fotoUrl = null,
+            status = if (id % 3 == 0) StatusLaporan.Selesai("Selesai") else StatusLaporan.Baru
+        )
+    }
+}
+
+// Bagian 3 No. 4: Fungsi ulangi menerima lambda (Int) -> Unit
 fun ulangi(kali: Int, aksi: (Int) -> Unit) {
     for (i in 1..kali) {
         aksi(i)
     }
 }
 
-// --- BAGIAN 4 NO. 3: MY PROFILE APP ---
+// =====================================================================
+// BAGIAN 4 NO. 3: MY PROFILE APP
+// =====================================================================
 
 @Composable
 fun ProfileHeader(
