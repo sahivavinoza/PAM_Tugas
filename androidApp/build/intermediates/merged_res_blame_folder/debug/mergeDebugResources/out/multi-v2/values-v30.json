@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.sahiva.pam.tugas1.androidApp-mergeDebugResources-34:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Sahiva Syamdo Vinoza\\.gradle\\caches\\9.5.0\\transforms\\e2301b4c5d25465b52b2bae4dba138bd\\transformed\\material3\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}
