@@ -25,11 +25,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 object PenyimpananLaporan {
     private val _daftar = MutableStateFlow(
@@ -42,17 +44,8 @@ object PenyimpananLaporan {
     )
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
 
-    fun tambah(judul: String, lokasi: String) {
-        _daftar.update { lama ->
-            val idBaru = (lama.maxOfOrNull { it.id } ?: 0) + 1
-            lama + Laporan(
-                id = idBaru,
-                judul = judul.trim(),
-                lokasi = lokasi.trim(),
-                fotoUrl = null,
-                status = StatusLaporan.Baru
-            )
-        }
+    fun tambahLaporan(baru: Laporan) {
+        _daftar.update { lama -> listOf(baru) + lama }
     }
 
     fun ubahStatus(id: Int, statusBaru: StatusLaporan) {
@@ -84,14 +77,20 @@ data class FormLaporanUiState(
     val lokasi: String = "",
     val deskripsi: String = "",
     val sedangMengirim: Boolean = false,
-    val selesai: Boolean = false,
+    val statusPesan: String? = null,
+    val laporanTerkirim: Laporan? = null,
     val pesanGalat: String? = null
 ) {
     val bisaKirim: Boolean
         get() = judul.trim().length >= 3 && lokasi.isNotBlank() && !sedangMengirim
+
+    val selesai: Boolean
+        get() = statusPesan == "Laporan terkirim"
 }
 
-class FormLaporanViewModel : ViewModel() {
+class FormLaporanViewModel(
+    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan()
+) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
 
@@ -119,7 +118,7 @@ class FormLaporanViewModel : ViewModel() {
     }
 
     fun konsumsiSelesai() {
-        _uiState.update { it.copy(selesai = false) }
+        _uiState.update { it.copy(statusPesan = null, laporanTerkirim = null) }
     }
 
     fun kirim() {
@@ -133,21 +132,43 @@ class FormLaporanViewModel : ViewModel() {
             return
         }
 
-        _uiState.update { it.copy(sedangMengirim = true, pesanGalat = null) }
-        PenyimpananLaporan.tambah(state.judul, state.lokasi)
-        _uiState.value = FormLaporanUiState(selesai = true)
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(sedangMengirim = true, pesanGalat = null, statusPesan = "Mengirim...")
+            }
+            sumber.kirim(state.judul, state.lokasi).fold(
+                onSuccess = { laporanBaru ->
+                    PenyimpananLaporan.tambahLaporan(laporanBaru)
+                    _uiState.value = FormLaporanUiState(
+                        statusPesan = "Laporan terkirim",
+                        laporanTerkirim = laporanBaru
+                    )
+                },
+                onFailure = { galat ->
+                    _uiState.update {
+                        it.copy(
+                            sedangMengirim = false,
+                            statusPesan = null,
+                            pesanGalat = pesanUntuk(galat)
+                        )
+                    }
+                }
+            )
+        }
     }
 }
 
 @Composable
 fun FormLaporanScreen(
     onSelesai: () -> Unit,
+    onLaporanDitambahkan: (Laporan) -> Unit = {},
     viewModel: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    LaunchedEffect(uiState.selesai) {
+    LaunchedEffect(uiState.statusPesan) {
         if (uiState.selesai) {
+            uiState.laporanTerkirim?.let { onLaporanDitambahkan(it) }
             viewModel.konsumsiSelesai()
             onSelesai()
         }
@@ -195,10 +216,13 @@ fun FormLaporanScreen(
                 onClick = { viewModel.kirim() },
                 enabled = uiState.bisaKirim
             ) {
-                Text("Kirim")
+                Text(if (uiState.sedangMengirim) "Mengirim..." else "Kirim")
             }
 
-            OutlinedButton(onClick = { viewModel.kosongkan() }) {
+            OutlinedButton(
+                onClick = { viewModel.kosongkan() },
+                enabled = !uiState.sedangMengirim
+            ) {
                 Text("Kosongkan")
             }
 

@@ -31,11 +31,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 
-// Fungsi pindahTab mencegah penumpukan back stack saat berpindah menu bawah
 fun pindahTab(nav: NavHostController, tujuan: Any) {
     nav.navigate(tujuan) {
-        popUpTo(nav.graph.findStartDestination().id) {
-            saveState = true
+        nav.graph.findStartDestination().route?.let { ruteAwal ->
+            popUpTo(ruteAwal) {
+                saveState = true
+            }
         }
         launchSingleTop = true
         restoreState = true
@@ -46,7 +47,9 @@ fun pindahTab(nav: NavHostController, tujuan: Any) {
 fun App() {
     val profileViewModel: ProfileViewModel = viewModel { ProfileViewModel() }
     val profileState by profileViewModel.uiState.collectAsState()
-    val daftarLaporan by PenyimpananLaporan.daftar.collectAsState()
+
+    val daftarViewModel: DaftarLaporanViewModel = viewModel { DaftarLaporanViewModel() }
+    val daftarState by daftarViewModel.uiState.collectAsState()
 
     val skemaWarna = if (profileState.isDarkMode) darkColorScheme() else lightColorScheme()
 
@@ -86,7 +89,6 @@ fun App() {
                     .fillMaxSize()
                     .padding(paddingDalam)
             ) {
-                // Rute 1: Layar Daftar Laporan
                 composable<RuteDaftar> {
                     Column(modifier = Modifier.fillMaxSize()) {
                         Row(
@@ -101,14 +103,14 @@ fun App() {
                             }
                         }
                         LayarUtama(
-                            semua = daftarLaporan,
+                            uiState = daftarState,
+                            onCobaLagi = { daftarViewModel.muatUlang() },
                             onTambahKlik = { pindahTab(nav, RuteForm) },
                             onPilihLaporan = { id -> nav.navigate(RuteDetail(id)) }
                         )
                     }
                 }
 
-                // Rute 2: Layar Detail Laporan (menerima argumen laporanId)
                 composable<RuteDetail> { entry ->
                     val rute = entry.toRoute<RuteDetail>()
                     LayarDetail(
@@ -117,19 +119,17 @@ fun App() {
                     )
                 }
 
-                // Rute 3: Layar Form Tambah Laporan
                 composable<RuteForm> {
                     FormLaporanScreen(
-                        onSelesai = { pindahTab(nav, RuteDaftar) }
+                        onSelesai = { pindahTab(nav, RuteDaftar) },
+                        onLaporanDitambahkan = { baru -> daftarViewModel.sisipkanLaporanBaru(baru) }
                     )
                 }
 
-                // Rute 4: Layar Profil Pengguna
                 composable<RuteProfil> {
                     MyProfileScreen(viewModel = profileViewModel)
                 }
 
-                // Rute 5: Layar Tentang Aplikasi
                 composable<RuteTentang> {
                     Column(
                         modifier = Modifier
@@ -138,7 +138,7 @@ fun App() {
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text("Tentang LaporKampus", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                        Text("Aplikasi pelaporan fasilitas kampus berbasis Compose Multiplatform & Navigation Compose.")
+                        Text("Aplikasi pelaporan fasilitas kampus berbasis Compose Multiplatform, Navigation Compose, dan Ktor Client.")
                         Button(onClick = { nav.popBackStack() }) {
                             Text("Kembali")
                         }

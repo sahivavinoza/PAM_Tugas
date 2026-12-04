@@ -25,7 +25,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -51,7 +53,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 // =====================================================================
-// KOMPONEN LAPORKAMPUS (MINGGU 3 + NAVIGASI KE FORM & DETAIL)
+// KOMPONEN LAPORKAMPUS (MINGGU 6 — EMPAT KEADAAN JARINGAN)
 // =====================================================================
 
 @Composable
@@ -182,14 +184,11 @@ fun DaftarLaporan(
 
 @Composable
 fun LayarUtama(
-    semua: List<Laporan>,
+    uiState: DaftarUiState,
+    onCobaLagi: () -> Unit = {},
     onTambahKlik: () -> Unit = {},
     onPilihLaporan: (Int) -> Unit = {}
 ) {
-    val aktifTerbaru = semua
-        .filter { it.status !is StatusLaporan.Selesai }
-        .sortedByDescending { it.id }
-
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = onTambahKlik) {
@@ -207,15 +206,71 @@ fun LayarUtama(
                 fontSize = 28.sp,
                 modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)
             )
-            Text(
-                text = "${aktifTerbaru.size} laporan aktif",
-                color = Color.Gray,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            )
-            DaftarLaporan(
-                semua = aktifTerbaru,
-                onPilih = { onPilihLaporan(it.id) }
-            )
+
+            when (val state = uiState) {
+                is DaftarUiState.Memuat -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            CircularProgressIndicator()
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text("Memuat daftar laporan...")
+                        }
+                    }
+                }
+
+                is DaftarUiState.Gagal -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(24.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                text = state.pesan,
+                                color = MaterialTheme.colorScheme.error,
+                                textAlign = TextAlign.Center
+                            )
+                            Button(onClick = onCobaLagi) {
+                                Text("Coba Lagi")
+                            }
+                        }
+                    }
+                }
+
+                is DaftarUiState.Kosong -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(24.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Belum ada laporan.", color = Color.Gray)
+                    }
+                }
+
+                is DaftarUiState.Berhasil -> {
+                    val aktifTerbaru = state.daftar
+                        .filter { it.status !is StatusLaporan.Selesai }
+                        .sortedByDescending { it.id }
+
+                    Text(
+                        text = "${aktifTerbaru.size} laporan aktif",
+                        color = Color.Gray,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    )
+                    DaftarLaporan(
+                        semua = aktifTerbaru,
+                        onPilih = { onPilihLaporan(it.id) }
+                    )
+                }
+            }
         }
     }
 }

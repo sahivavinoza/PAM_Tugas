@@ -22,48 +22,60 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-// Tiga keadaan layar detail
 sealed interface DetailUiState {
     data object Memuat : DetailUiState
     data class Berhasil(val laporan: Laporan) : DetailUiState
     data class TidakDitemukan(val pesan: String) : DetailUiState
 }
 
-class DetailViewModel(private val laporanId: Int) : ViewModel() {
+class DetailViewModel(
+    private val laporanId: Int,
+    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan()
+) : ViewModel() {
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Memuat)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
 
     init {
+        muatDetail()
+    }
+
+    fun muatDetail() {
         viewModelScope.launch {
-            delay(250) // simulasi pemuatan awal
-            PenyimpananLaporan.daftar.collect { daftar ->
-                val ditemukan = daftar.find { it.id == laporanId }
-                _uiState.value = if (ditemukan != null) {
-                    DetailUiState.Berhasil(ditemukan)
-                } else {
-                    DetailUiState.TidakDitemukan("Laporan dengan ID #$laporanId tidak ditemukan.")
+            _uiState.value = DetailUiState.Memuat
+            sumber.ambilSatu(laporanId).fold(
+                onSuccess = { laporan ->
+                    _uiState.value = DetailUiState.Berhasil(laporan)
+                },
+                onFailure = { galat ->
+                    _uiState.value = DetailUiState.TidakDitemukan(pesanUntuk(galat))
                 }
-            }
+            )
         }
     }
 
     fun tandaiDiproses() {
-        PenyimpananLaporan.ubahStatus(laporanId, StatusLaporan.Diproses("Tim Sarpras"))
+        val saatIni = (_uiState.value as? DetailUiState.Berhasil)?.laporan ?: return
+        _uiState.value = DetailUiState.Berhasil(
+            saatIni.copy(status = StatusLaporan.Diproses("Tim Sarpras"))
+        )
     }
 
     fun tandaiSelesai() {
-        PenyimpananLaporan.ubahStatus(laporanId, StatusLaporan.Selesai("Sudah diperbaiki"))
+        val saatIni = (_uiState.value as? DetailUiState.Berhasil)?.laporan ?: return
+        _uiState.value = DetailUiState.Berhasil(
+            saatIni.copy(status = StatusLaporan.Selesai("Sudah diperbaiki"))
+        )
     }
 }
 
@@ -98,10 +110,16 @@ fun LayarDetail(
                     Text(
                         text = state.pesan,
                         color = MaterialTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
                     )
-                    Button(onClick = onKembali) {
-                        Text("Kembali ke Daftar")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { viewModel.muatDetail() }) {
+                            Text("Coba Lagi")
+                        }
+                        Button(onClick = onKembali) {
+                            Text("Kembali ke Daftar")
+                        }
                     }
                 }
             }
@@ -138,10 +156,8 @@ fun LayarDetail(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = onKembali) {
-                        Text("Kembali")
-                    }
+                OutlinedButton(onClick = onKembali) {
+                    Text("Kembali")
                 }
             }
         }
