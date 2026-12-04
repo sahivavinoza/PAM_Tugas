@@ -27,8 +27,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,12 +43,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 // =====================================================================
-// BAGIAN 2: ROW, BOX, DAN MODIFIER
+// KOMPONEN LAPORKAMPUS (MINGGU 3 + TOMBOL TAMBAH KE FORM)
 // =====================================================================
 
-// Bagian 2 No. 2: BarisLokasi dengan weight(2f) dan weight(1f)
 @Composable
 fun BarisLokasi(lokasi: String, waktu: String) {
     Row(
@@ -65,7 +72,6 @@ fun BarisLokasi(lokasi: String, waktu: String) {
     }
 }
 
-// Bagian 2 No. 3: LabelStatus dan FotoLaporan (Box bertumpuk)
 @Composable
 fun FotoAtauKosong(url: String?) {
     Box(
@@ -107,19 +113,17 @@ fun FotoLaporan(laporan: Laporan) {
             .height(160.dp),
         contentAlignment = Alignment.TopEnd
     ) {
-        // Urutan normal: Foto di belakang, LabelStatus menumpuk di atasnya
         FotoAtauKosong(laporan.fotoUrl)
         LabelStatus(laporan.status)
     }
 }
 
-// Bagian 2 No. 4: Pembuktian urutan padding(16.dp).background(...).padding(8.dp)
 @Composable
 fun DemoUrutanModifier() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFFE2E8F0)) // Bingkai luar agar jarak padding(16.dp) terlihat jelas
+            .background(Color(0xFFE2E8F0))
     ) {
         Text(
             text = "padding(16.dp) -> background -> padding(8.dp)",
@@ -131,11 +135,6 @@ fun DemoUrutanModifier() {
     }
 }
 
-// =====================================================================
-// BAGIAN 3: KARTULAPORAN DAN LAZYCOLUMN
-// =====================================================================
-
-// Bagian 3 No. 1: KartuLaporan dengan parameter ringkas dan onKlik
 @Composable
 fun KartuLaporan(
     laporan: Laporan,
@@ -163,24 +162,6 @@ fun KartuLaporan(
     }
 }
 
-// Contoh pemakaian KartuLaporan dengan tiga cara
-@Composable
-fun DemoTigaCaraKartu(contoh: Laporan) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Cara 1: Tanpa argumen opsional (memakai default ringkas = false, onKlik kosong)
-        KartuLaporan(laporan = contoh)
-
-        // Cara 2: Named argument untuk mode ringkas
-        KartuLaporan(laporan = contoh, ringkas = true)
-
-        // Cara 3: Trailing lambda untuk aksi klik
-        KartuLaporan(laporan = contoh) {
-            println("Kartu diklik: ${contoh.judul}")
-        }
-    }
-}
-
-// Bagian 3 No. 2 & 3: DaftarLaporan (LazyColumn) dan LayarUtama (filter + sortedByDescending)
 @Composable
 fun DaftarLaporan(
     semua: List<Laporan>,
@@ -200,14 +181,17 @@ fun DaftarLaporan(
 }
 
 @Composable
-fun LayarUtama(semua: List<Laporan>) {
+fun LayarUtama(
+    semua: List<Laporan>,
+    onTambahKlik: () -> Unit = {}
+) {
     val aktifTerbaru = semua
         .filter { it.status !is StatusLaporan.Selesai }
         .sortedByDescending { it.id }
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = { /* Pertemuan 5 */ }) {
+            FloatingActionButton(onClick = onTambahKlik) {
                 Text("+", fontSize = 24.sp, fontWeight = FontWeight.Bold)
             }
         }
@@ -235,7 +219,6 @@ fun LayarUtama(semua: List<Laporan>) {
     }
 }
 
-// Bagian 3 No. 3: Generator 200 laporan untuk uji LazyColumn vs Column + forEach
 fun buat200Laporan(): List<Laporan> {
     return List(200) { index ->
         val id = index + 1
@@ -249,7 +232,6 @@ fun buat200Laporan(): List<Laporan> {
     }
 }
 
-// Bagian 3 No. 4: Fungsi ulangi menerima lambda (Int) -> Unit
 fun ulangi(kali: Int, aksi: (Int) -> Unit) {
     for (i in 1..kali) {
         aksi(i)
@@ -257,8 +239,48 @@ fun ulangi(kali: Int, aksi: (Int) -> Unit) {
 }
 
 // =====================================================================
-// BAGIAN 4 NO. 3: MY PROFILE APP
+// BAGIAN 4 NO. 2: MY PROFILE APP (MVVM + EDIT PROFIL + DARK MODE)
 // =====================================================================
+
+data class ProfileUiState(
+    val name: String = "Sahiva Syamdo Vinoza",
+    val role: String = "Mahasiswi Teknik Informatika — ITERA",
+    val bio: String = "Berfokus pada pengembangan aplikasi Full-Stack, Mobile Multiplatform, dan Artificial Intelligence.",
+    val email: String = "sahiva.123140194@student.itera.ac.id",
+    val phone: String = "+62 812-3456-7890",
+    val location: String = "Bandar Lampung, Indonesia",
+    val isDarkMode: Boolean = false,
+    val isEditing: Boolean = false
+)
+
+class ProfileViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow(ProfileUiState())
+    val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
+
+    fun toggleDarkMode(enabled: Boolean) {
+        _uiState.update { it.copy(isDarkMode = enabled) }
+    }
+
+    fun toggleEditMode() {
+        _uiState.update { it.copy(isEditing = !it.isEditing) }
+    }
+
+    fun updateName(value: String) {
+        _uiState.update { it.copy(name = value) }
+    }
+
+    fun updateRole(value: String) {
+        _uiState.update { it.copy(role = value) }
+    }
+
+    fun updateBio(value: String) {
+        _uiState.update { it.copy(bio = value) }
+    }
+
+    fun updateLocation(value: String) {
+        _uiState.update { it.copy(location = value) }
+    }
+}
 
 @Composable
 fun ProfileHeader(
@@ -366,7 +388,10 @@ fun ProfileSectionCard(
 }
 
 @Composable
-fun MyProfileScreen() {
+fun MyProfileScreen(
+    viewModel: ProfileViewModel = viewModel { ProfileViewModel() }
+) {
+    val uiState by viewModel.uiState.collectAsState()
     var showContact by remember { mutableStateOf(true) }
 
     Column(
@@ -378,35 +403,73 @@ fun MyProfileScreen() {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         ProfileHeader(
-            name = "Sahiva Syamdo Vinoza",
-            role = "Mahasiswi Teknik Informatika — ITERA",
-            bio = "Berfokus pada pengembangan aplikasi Full-Stack, Mobile Multiplatform, dan Artificial Intelligence."
+            name = uiState.name,
+            role = uiState.role,
+            bio = uiState.bio
         )
 
-        Button(
-            onClick = { showContact = !showContact },
-            modifier = Modifier.fillMaxWidth()
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(if (showContact) "Sembunyikan Info Kontak" else "Tampilkan Info Kontak")
+            Text("Mode Gelap (Dark Mode)", fontWeight = FontWeight.Medium)
+            Switch(
+                checked = uiState.isDarkMode,
+                onCheckedChange = viewModel::toggleDarkMode
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Button(
+                onClick = { viewModel.toggleEditMode() },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(if (uiState.isEditing) "Simpan Profil" else "Edit Profil")
+            }
+            Button(
+                onClick = { showContact = !showContact },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(if (showContact) "Sembunyikan Kontak" else "Lihat Kontak")
+            }
+        }
+
+        AnimatedVisibility(visible = uiState.isEditing) {
+            ProfileSectionCard(title = "Edit Informasi Profil") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    KolomTeks(
+                        label = "Nama Lengkap",
+                        nilai = uiState.name,
+                        onUbah = viewModel::updateName
+                    )
+                    KolomTeks(
+                        label = "Peran / Program Studi",
+                        nilai = uiState.role,
+                        onUbah = viewModel::updateRole
+                    )
+                    KolomTeks(
+                        label = "Bio Singkat",
+                        nilai = uiState.bio,
+                        onUbah = viewModel::updateBio
+                    )
+                    KolomTeks(
+                        label = "Lokasi",
+                        nilai = uiState.location,
+                        onUbah = viewModel::updateLocation
+                    )
+                }
+            }
         }
 
         AnimatedVisibility(visible = showContact) {
             ProfileSectionCard(title = "Informasi Kontak") {
-                InfoItemRow(
-                    badgeText = "@",
-                    label = "Email",
-                    value = "sahiva.123140194@student.itera.ac.id"
-                )
-                InfoItemRow(
-                    badgeText = "HP",
-                    label = "Phone",
-                    value = "+62 812-3456-7890"
-                )
-                InfoItemRow(
-                    badgeText = "ID",
-                    label = "Location",
-                    value = "Bandar Lampung, Indonesia"
-                )
+                InfoItemRow(badgeText = "@", label = "Email", value = uiState.email)
+                InfoItemRow(badgeText = "HP", label = "Phone", value = uiState.phone)
+                InfoItemRow(badgeText = "ID", label = "Location", value = uiState.location)
             }
         }
     }
