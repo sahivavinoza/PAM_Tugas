@@ -18,10 +18,9 @@
     <string msgid="7933458017204019916" name="indeterminate">"Marcat parcialment"</string>
     <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"Replega el full inferior"</string>
     <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"Ignora el full inferior"</string>
-    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"Ansa de posicionament"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"Ansa per arrossegar"</string>
     <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"Desplega el full inferior"</string>
     <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"Full inferior"</string>
-    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"Més opcions"</string>
     <string msgid="8166741421776570875" name="m3c_date_input_headline">"Data introduïda"</string>
     <string msgid="229313757840775812" name="m3c_date_input_headline_description">"Data introduïda: %1$s"</string>
     <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"La data no coincideix amb el patró esperat: %1$s"</string>
@@ -59,7 +58,6 @@
     <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"Commuta el menú desplegable"</string>
     <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"Replega la barra d\'eines"</string>
     <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"Desplega la barra d\'eines"</string>
-    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"Més opcions"</string>
     <string msgid="6152806324422087846" name="m3c_search_bar_search">"Cerca"</string>
     <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"Ignora"</string>
     <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"Alerta"</string>
@@ -69,20 +67,17 @@
     <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"Selecciona l\'hora"</string>
     <string msgid="2349193472625211372" name="m3c_time_picker_hour">"Hora"</string>
     <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d hores"</string>
-    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"L\'hora ha de ser 1-12"</string>
-    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"L\'hora ha de ser 0-23"</string>
     <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"Selecciona l\'hora"</string>
     <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d en punt"</string>
     <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"per a l\'hora"</string>
     <string msgid="4313071914266462005" name="m3c_time_picker_minute">"Minut"</string>
-    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"El minut ha de ser 0-59"</string>
     <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"Selecciona els minuts"</string>
     <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d minuts"</string>
     <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"per als minuts"</string>
     <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"Selecciona AM o PM"</string>
     <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
-    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"Canvia al mode d\'introducció de text"</string>
-    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"Canvia al mode de rellotge"</string>
+    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"Canvia al mode d\'introducció de text per introduir l\'hora"</string>
+    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"Canvia al mode de rellotge per introduir l\'hora"</string>
     <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"Mostra la descripció emergent"</string>
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"Descripció emergent"</string>
     <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"Tanca la barra"</string>

@@ -21,7 +21,6 @@
     <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"ड्रॅग हॅंडल"</string>
     <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"तळाशी असलेली शीट विस्तारीत करा"</string>
     <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"तळाशी असलेली शीट"</string>
-    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"आणखी पर्याय"</string>
     <string msgid="8166741421776570875" name="m3c_date_input_headline">"एंटर केलेली तारीख"</string>
     <string msgid="229313757840775812" name="m3c_date_input_headline_description">"एंटर केली तारीख: %1$s"</string>
     <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"तारीख ही अपेक्षित पॅटर्नशी जुळत नाही: %1$s"</string>
@@ -59,7 +58,6 @@
     <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"ड्रॉपडाउन मेनू टॉगल करा"</string>
     <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"टूलबार कोलॅप्स करा"</string>
     <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"टूलबारचा विस्तार करा"</string>
-    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"आणखी पर्याय"</string>
     <string msgid="6152806324422087846" name="m3c_search_bar_search">"शोधा"</string>
     <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"डिसमिस करा"</string>
     <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"सूचना"</string>
@@ -69,20 +67,17 @@
     <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"वेळ निवडा"</string>
     <string msgid="2349193472625211372" name="m3c_time_picker_hour">"तास"</string>
     <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d तास"</string>
-    <string msgid="1097071570318581307" name="m3c_time_picker_hour_error">"तास १ ते १२ मधील असावा"</string>
-    <string msgid="7720688108712561777" name="m3c_time_picker_hour_error_24h">"तास ० ते २३ मधील असावा"</string>
     <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"तास निवडा"</string>
     <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d वाजता"</string>
     <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"तासासाठी"</string>
     <string msgid="4313071914266462005" name="m3c_time_picker_minute">"मिनिट"</string>
-    <string msgid="8576727470211431214" name="m3c_time_picker_minute_error">"मिनिट ० ते ५९ मधील असावे"</string>
     <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"मिनिटे निवडा"</string>
     <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d मिनिटे"</string>
     <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"मिनिटांसाठी"</string>
     <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"AM किंवा PM निवडा"</string>
     <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
-    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"टेक्स्ट इनपुट मोडवर स्विच करा"</string>
-    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"क्लॉक मोडवर स्विच करा"</string>
+    <string msgid="4145073906612931838" name="m3c_time_picker_toggle_keyboard">"वेळ इनपुटसाठी टेक्स्ट इनपुट मोडवर स्विच करा"</string>
+    <string msgid="8841786098195101324" name="m3c_time_picker_toggle_touch">"वेळेच्या इनपुटसाठी घड्याळ मोडवर स्विच करा"</string>
     <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"टूलटिप दाखवा"</string>
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"टूलटिप"</string>
     <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"रेल बंद करा"</string>

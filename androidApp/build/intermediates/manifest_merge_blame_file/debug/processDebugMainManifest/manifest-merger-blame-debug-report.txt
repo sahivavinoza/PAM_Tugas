@@ -75,46 +75,46 @@
 47            android:exported="true" />
 47-->[androidx.compose.ui:ui-tooling-android:1.11.2] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\4b821625be1b082247f4377da9c7c3b8\transformed\ui-tooling\AndroidManifest.xml:25:13-36
 48
-49        <uses-library
-49-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
-50            android:name="androidx.window.extensions"
-50-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
-51            android:required="false" />
-51-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
-52        <uses-library
-52-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
-53            android:name="androidx.window.sidecar"
-53-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
-54            android:required="false" />
-54-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
-55
-56        <provider
-56-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
-57            android:name="androidx.startup.InitializationProvider"
-57-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
-58            android:authorities="com.sahiva.pam.tugas1.androidx-startup"
-58-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
-59            android:exported="false" >
-59-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
-60            <meta-data
-60-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
-61                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-61-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
-62                android:value="androidx.startup" />
-62-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
-63            <meta-data
-63-->[androidx.lifecycle:lifecycle-process:2.11.0-beta01] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\d60b9a9e273c3a2d4bef436519da06c7\transformed\lifecycle-process-2.11.0-beta01\AndroidManifest.xml:29:13-31:52
-64                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-64-->[androidx.lifecycle:lifecycle-process:2.11.0-beta01] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\d60b9a9e273c3a2d4bef436519da06c7\transformed\lifecycle-process-2.11.0-beta01\AndroidManifest.xml:30:17-78
-65                android:value="androidx.startup" />
-65-->[androidx.lifecycle:lifecycle-process:2.11.0-beta01] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\d60b9a9e273c3a2d4bef436519da06c7\transformed\lifecycle-process-2.11.0-beta01\AndroidManifest.xml:31:17-49
-66            <meta-data
-66-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-67                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-67-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-68                android:value="androidx.startup" />
-68-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-69        </provider>
+49        <provider
+49-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+50            android:name="androidx.startup.InitializationProvider"
+50-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+51            android:authorities="com.sahiva.pam.tugas1.androidx-startup"
+51-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+52            android:exported="false" >
+52-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+53            <meta-data
+53-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+54                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+54-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+55                android:value="androidx.startup" />
+55-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\1adeeb9760ce9c3fcacc041f9a00f8a9\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+56            <meta-data
+56-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\bcc399a19ecb80c0dd70f02463168cbd\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
+57                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+57-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\bcc399a19ecb80c0dd70f02463168cbd\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
+58                android:value="androidx.startup" />
+58-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\bcc399a19ecb80c0dd70f02463168cbd\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
+59            <meta-data
+59-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+60                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+60-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+61                android:value="androidx.startup" />
+61-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+62        </provider>
+63
+64        <uses-library
+64-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+65            android:name="androidx.window.extensions"
+65-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+66            android:required="false" />
+66-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+67        <uses-library
+67-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+68            android:name="androidx.window.sidecar"
+68-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+69            android:required="false" />
+69-->[androidx.window:window:1.5.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\770dff8d9fc81f5d10e4fbad61a34d8e\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
 70
 71        <receiver
 71-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Sahiva Syamdo Vinoza\.gradle\caches\9.5.0\transforms\f31d8015986d4b268bd46add9e61fd71\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20

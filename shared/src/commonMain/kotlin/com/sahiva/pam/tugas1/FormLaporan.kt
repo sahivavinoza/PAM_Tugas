@@ -89,10 +89,24 @@ data class FormLaporanUiState(
 }
 
 class FormLaporanViewModel(
-    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan()
+    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan(),
+    private val sumberOffline: SumberLaporanOffline = SumberLaporanOffline()
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
+
+    init {
+        val drafTersimpan = sumberOffline.ambilDraf()
+        if (drafTersimpan != null) {
+            _uiState.update {
+                it.copy(
+                    judul = drafTersimpan.judul,
+                    lokasi = drafTersimpan.lokasi,
+                    deskripsi = drafTersimpan.deskripsi
+                )
+            }
+        }
+    }
 
     fun ubahJudul(nilai: String) {
         _uiState.update {
@@ -101,19 +115,30 @@ class FormLaporanViewModel(
             } else {
                 null
             }
-            it.copy(judul = nilai, pesanGalat = galat)
+            val baru = it.copy(judul = nilai, pesanGalat = galat)
+            sumberOffline.simpanDraf(baru.judul, baru.lokasi, baru.deskripsi)
+            baru
         }
     }
 
     fun ubahLokasi(nilai: String) {
-        _uiState.update { it.copy(lokasi = nilai) }
+        _uiState.update {
+            val baru = it.copy(lokasi = nilai)
+            sumberOffline.simpanDraf(baru.judul, baru.lokasi, baru.deskripsi)
+            baru
+        }
     }
 
     fun ubahDeskripsi(nilai: String) {
-        _uiState.update { it.copy(deskripsi = nilai) }
+        _uiState.update {
+            val baru = it.copy(deskripsi = nilai)
+            sumberOffline.simpanDraf(baru.judul, baru.lokasi, baru.deskripsi)
+            baru
+        }
     }
 
     fun kosongkan() {
+        sumberOffline.hapusDraf()
         _uiState.value = FormLaporanUiState()
     }
 
@@ -139,6 +164,8 @@ class FormLaporanViewModel(
             sumber.kirim(state.judul, state.lokasi).fold(
                 onSuccess = { laporanBaru ->
                     PenyimpananLaporan.tambahLaporan(laporanBaru)
+                    sumberOffline.simpanSatuLokal(laporanBaru)
+                    sumberOffline.hapusDraf()
                     _uiState.value = FormLaporanUiState(
                         statusPesan = "Laporan terkirim",
                         laporanTerkirim = laporanBaru

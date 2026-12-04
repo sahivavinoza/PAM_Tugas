@@ -1,0 +1,37 @@
+CREATE TABLE Laporan (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    fotoUrl TEXT,
+    status TEXT NOT NULL
+);
+
+semua:
+SELECT * FROM Laporan ORDER BY id DESC;
+
+byId:
+SELECT * FROM Laporan WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO Laporan(id, judul, lokasi, fotoUrl, status)
+VALUES (?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM Laporan;
+
+CREATE TABLE Draf (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    deskripsi TEXT NOT NULL
+);
+
+ambilDraf:
+SELECT * FROM Draf WHERE id = 1;
+
+simpanDraf:
+INSERT OR REPLACE INTO Draf(id, judul, lokasi, deskripsi)
+VALUES (1, ?, ?, ?);
+
+hapusDraf:
+DELETE FROM Draf WHERE id = 1;
