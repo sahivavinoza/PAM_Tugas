@@ -51,7 +51,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 // =====================================================================
-// KOMPONEN LAPORKAMPUS (MINGGU 3 + TOMBOL TAMBAH KE FORM)
+// KOMPONEN LAPORKAMPUS (MINGGU 3 + NAVIGASI KE FORM & DETAIL)
 // =====================================================================
 
 @Composable
@@ -183,7 +183,8 @@ fun DaftarLaporan(
 @Composable
 fun LayarUtama(
     semua: List<Laporan>,
-    onTambahKlik: () -> Unit = {}
+    onTambahKlik: () -> Unit = {},
+    onPilihLaporan: (Int) -> Unit = {}
 ) {
     val aktifTerbaru = semua
         .filter { it.status !is StatusLaporan.Selesai }
@@ -204,7 +205,7 @@ fun LayarUtama(
             Text(
                 text = "LaporKampus",
                 fontSize = 28.sp,
-                modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)
             )
             Text(
                 text = "${aktifTerbaru.size} laporan aktif",
@@ -213,7 +214,7 @@ fun LayarUtama(
             )
             DaftarLaporan(
                 semua = aktifTerbaru,
-                onPilih = { println("Dipilih #${it.id}") }
+                onPilih = { onPilihLaporan(it.id) }
             )
         }
     }
@@ -239,7 +240,7 @@ fun ulangi(kali: Int, aksi: (Int) -> Unit) {
 }
 
 // =====================================================================
-// BAGIAN 4 NO. 2: MY PROFILE APP (MVVM + EDIT PROFIL + DARK MODE)
+// MY PROFILE APP (MVVM + EDIT PROFIL + DARK MODE)
 // =====================================================================
 
 data class ProfileUiState(

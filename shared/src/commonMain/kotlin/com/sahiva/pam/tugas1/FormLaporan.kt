@@ -17,6 +17,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -30,7 +31,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-// Bagian 3 No. 4: Singleton penyimpan daftar laporan reaktif (StateFlow)
 object PenyimpananLaporan {
     private val _daftar = MutableStateFlow(
         listOf(
@@ -54,9 +54,16 @@ object PenyimpananLaporan {
             )
         }
     }
+
+    fun ubahStatus(id: Int, statusBaru: StatusLaporan) {
+        _daftar.update { lama ->
+            lama.map { item ->
+                if (item.id == id) item.copy(status = statusBaru) else item
+            }
+        }
+    }
 }
 
-// Bagian 2 No. 1: Composable stateless KolomTeks (state turun, event naik)
 @Composable
 fun KolomTeks(
     label: String,
@@ -72,19 +79,18 @@ fun KolomTeks(
     )
 }
 
-// Bagian 3 No. 1 & 2: UiState dengan aturan validasi bisaKirim
 data class FormLaporanUiState(
     val judul: String = "",
     val lokasi: String = "",
     val deskripsi: String = "",
     val sedangMengirim: Boolean = false,
+    val selesai: Boolean = false,
     val pesanGalat: String? = null
 ) {
     val bisaKirim: Boolean
         get() = judul.trim().length >= 3 && lokasi.isNotBlank() && !sedangMengirim
 }
 
-// Bagian 3 No. 1 & 2: ViewModel pengelola state form laporan
 class FormLaporanViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
@@ -112,7 +118,11 @@ class FormLaporanViewModel : ViewModel() {
         _uiState.value = FormLaporanUiState()
     }
 
-    fun kirim(onBerhasil: () -> Unit) {
+    fun konsumsiSelesai() {
+        _uiState.update { it.copy(selesai = false) }
+    }
+
+    fun kirim() {
         val state = _uiState.value
         if (state.judul.trim().length < 3) {
             _uiState.update { it.copy(pesanGalat = "Judul minimal 3 huruf") }
@@ -125,18 +135,23 @@ class FormLaporanViewModel : ViewModel() {
 
         _uiState.update { it.copy(sedangMengirim = true, pesanGalat = null) }
         PenyimpananLaporan.tambah(state.judul, state.lokasi)
-        kosongkan()
-        onBerhasil()
+        _uiState.value = FormLaporanUiState(selesai = true)
     }
 }
 
-// Bagian 2 & Bagian 3: FormLaporanScreen terhubung ke ViewModel & PenyimpananLaporan
 @Composable
 fun FormLaporanScreen(
     onSelesai: () -> Unit,
     viewModel: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(uiState.selesai) {
+        if (uiState.selesai) {
+            viewModel.konsumsiSelesai()
+            onSelesai()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -177,7 +192,7 @@ fun FormLaporanScreen(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
-                onClick = { viewModel.kirim(onBerhasil = onSelesai) },
+                onClick = { viewModel.kirim() },
                 enabled = uiState.bisaKirim
             ) {
                 Text("Kirim")
